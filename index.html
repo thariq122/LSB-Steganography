@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSB Steganography Kelompok 5</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>LSB Steganography Kelompok 5</h1>
+  </header>
+
+  <main>
+
+    <div class="tabs">
+      <button class="active" id="encodeTab">
+        Encode
+      </button>
+
+      <button id="decodeTab">
+        Decode
+      </button>
+    </div>
+
+    <!-- ENCODE -->
+    <section class="panel" id="encodePanel">
+      <h2>Encode Pesan</h2>
+
+      <label for="encodeFile">Pilih gambar</label>
+      <input type="file" id="encodeFile" accept="image/*">
+
+      <label for="secretMessage">Pesan rahasia</label>
+      <textarea
+        id="secretMessage"
+        placeholder="Contoh: Ini adalah pesan rahasia"
+      ></textarea>
+
+      <p class="note" id="capacity">
+        Kapasitas pesan akan ditampilkan setelah gambar dipilih.
+      </p>
+
+      <button class="action" id="encodeButton">
+        Encode Pesan
+      </button>
+
+      <div class="status hidden" id="encodeStatus"></div>
+
+      <div class="preview hidden" id="encodePreview">
+        <div>
+          <p>Gambar Asli</p>
+          <img id="originalImage" alt="Gambar asli">
+        </div>
+
+        <div>
+          <p>Gambar Hasil Encode</p>
+          <img id="encodedImage" alt="Gambar hasil Encode">
+        </div>
+      </div>
+
+      <button class="action hidden" id="downloadButton">
+        Download Gambar PNG
+      </button>
+    </section>
+
+    <!-- DECODE -->
+    <section class="panel hidden" id="decodePanel">
+      <h2>Decode Pesan</h2>
+
+      <p class="note">
+        Unggah gambar PNG yang sebelumnya sudah diproses
+        menggunakan website ini.
+      </p>
+
+      <label for="decodeFile">Pilih gambar</label>
+      <input type="file" id="decodeFile" accept="image/*">
+
+      <button class="action" id="decodeButton">
+        Decode Pesan
+      </button>
+
+      <div class="status hidden" id="decodeStatus"></div>
+
+      <label for="decodedMessage">Pesan yang ditemukan</label>
+      <textarea
+        id="decodedMessage"
+        readonly
+        placeholder="Pesan hasil Decode akan muncul di sini"
+      ></textarea>
+    </section>
+
+  </main>
+
+  <footer>
+    Praktikum Keamanan Jaringan Komputer
+    <br>
+    Implementasi Least Significant Bit (LSB)
+  </footer>
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>
